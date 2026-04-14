@@ -1,0 +1,218 @@
+---
+export const prerender = true;
+
+interface Book {
+  id: string;
+  title: string;
+  author: string;
+  editor: string;
+  price: number;
+  image_url: string;
+  category: string;
+}
+
+const books = [
+  {
+    id: '1',
+    title: 'Mushtaq Ahmed Zahidi ke Muntakhab Mazameen',
+    editor: 'Abdul Aziz',
+    price: 300,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2026/03/f2102e8a-b70a-4e6f-ad43-68cbd2d21b0d.jpeg',
+    category: 'Urdu Literature'
+  },
+  {
+    id: '2',
+    title: 'Khwaja Fazl Ahmed Shaida Dehlavi ke mazameen',
+    editor: 'Abdul Aziz',
+    price: 250,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2025/10/image_123650291.jpg',
+    category: 'Urdu Literature'
+  },
+  {
+    id: '3',
+    title: 'Dunya Aurat Ki Nazar Mein',
+    author: 'Daniel Majchrowicz',
+    price: 600,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2025/09/Duniya-aurat-ki-nazar-main-300x450.jpg',
+    category: 'Philosophy'
+  },
+  {
+    id: '4',
+    title: 'Baqiyat Ghulam Abbas',
+    editor: 'Abdur Rasheed',
+    price: 1200,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2024/08/774de9d0-2bce-433c-8ae7-8bcbe600bb41-300x198.jpeg',
+    category: 'Urdu Literature'
+  },
+  {
+    id: '5',
+    title: 'Naqlen aur Hikayaten',
+    editor: 'Abdur Rasheed',
+    price: 299,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2024/04/WhatsApp-Image-2024-04-09-at-5.38.00-AM-300x375.jpeg',
+    category: 'Urdu Literature'
+  },
+  {
+    id: '6',
+    title: 'Baqyat-e-Firaq',
+    editor: 'Abdul Aziz',
+    price: 1400,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2024/04/WhatsApp-Image-2024-04-09-at-5.38.02-AM-300x457.jpeg',
+    category: 'Urdu Literature'
+  },
+  {
+    id: '7',
+    title: 'Tarikh e Sultan Qutb Shah (Persian)',
+    editor: 'Zarina Parveen',
+    price: 350,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2023/10/qutbshahi-300x434.jpg',
+    category: 'Persian'
+  },
+  {
+    id: '8',
+    title: 'Maasir e Nizami (Persian)',
+    editor: 'Zarina Parveen',
+    price: 350,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2023/10/Maasir-Nizami-300x453.jpg',
+    category: 'Persian'
+  },
+  {
+    id: '9',
+    title: 'Siayar ul Arifin (Persian)',
+    editor: 'Nikhat Fatema',
+    price: 500,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2023/10/siyar-cove-300x530.jpg',
+    category: 'Persian'
+  },
+  {
+    id: '10',
+    title: 'Rag Darshan',
+    editor: 'Chander Shekhar',
+    price: 600,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2023/10/Rag-Darshan-300x510.jpg',
+    category: 'Urdu Literature'
+  },
+  {
+    id: '11',
+    title: 'Karnama e Shauq',
+    editor: 'Shehpar Rasool',
+    price: 150,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2023/10/karnamacover-1-300x468.jpg',
+    category: 'Urdu Literature'
+  },
+  {
+    id: '12',
+    title: 'Waqai Asad Beg Qazvini',
+    editor: 'Chander Shekhar',
+    price: 500,
+    image_url: 'http://dillikitabghar.com/wp-content/uploads/2023/10/waqai-asad.jpg',
+    category: 'Urdu Literature'
+  }
+];
+---
+
+<Layout title="Home">
+  <section class="relative bg-gradient-to-br from-amber-100 to-orange-100 py-20">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-serif font-bold text-primary-900 mb-6">
+          Welcome to Dilli Kitab Ghar
+        </h1>
+        <p class="text-xl text-gray-700 mb-8 italic font-serif">
+          "A room without books is like a body without a soul." — Cicero
+        </p>
+        <a href="/shop" class="btn-primary inline-block text-lg">
+          Shop Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-serif font-bold text-gray-900">Our Books</h2>
+        <a href="/shop" class="text-primary-600 hover:text-primary-700 font-medium">
+          View All &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {books.map(book => (
+          <a href={`/product/${book.id}`} class="book-card group">
+            <div class="aspect-[3/4] overflow-hidden bg-gray-100">
+              <img
+                src={book.image_url}
+                alt={book.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-primary-600 mb-1">{book.category}</p>
+              <h3 class="font-medium text-gray-900 line-clamp-2 mb-1">
+                {book.title}
+              </h3>
+              {book.editor && (
+                <p class="text-sm text-gray-500 mb-2">
+                  Ed. {book.editor}
+                </p>
+              )}
+              <p class="text-lg font-bold text-gray-900">
+                ₹{book.price.toLocaleString('en-IN')}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-700 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-serif font-bold mb-2">Secure Payment</h3>
+          <p class="text-gray-400">You will receive a confirmation mail right after payment</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-700 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-serif font-bold mb-2">Free Home Delivery</h3>
+          <p class="text-gray-400">Free home delivery on your first order</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-700 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-serif font-bold mb-2">Books Collection</h3>
+          <p class="text-gray-400">Unique and high quality books collection available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-serif font-bold mb-6">For People Who Love Books</h2>
+      <p class="text-gray-600 mb-8">
+        Dilli Kitab Ghar is a Delhi-based publishing company specializing in high quality Urdu, Persian and English books and Exporter. Dilli Kitab Ghar was established in 2008, with the vision of publishing books on classical literature, edited manuscripts, rare dictionaries & reference books.
+      </p>
+      <a href="/about" class="btn-secondary inline-block">
+        Read More About Us
+      </a>
+    </div>
+  </section>
+</Layout>

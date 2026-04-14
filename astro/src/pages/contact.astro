@@ -1,0 +1,173 @@
+---
+export const prerender = true;
+---
+
+<Layout title="Contact Us">
+  <section class="bg-primary-800 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-4xl font-serif font-bold">Contact Us</h1>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-2xl font-serif font-bold mb-6">Get In Touch</h2>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-medium text-gray-900">Email</h3>
+                <a href="mailto:dillikitabghar@gmail.com" class="text-primary-600 hover:text-primary-700">
+                  dillikitabghar@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-medium text-gray-900">Location</h3>
+                <p class="text-gray-600">Delhi, India</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-medium text-gray-900">Business Hours</h3>
+                <p class="text-gray-600">Monday - Saturday: 10:00 AM - 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-8 border-t">
+            <h3 class="font-medium text-gray-900 mb-4">Follow Us</h3>
+            <div class="flex gap-4">
+              <a href="#" class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-gray-200 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-serif font-bold mb-6">Send Us a Message</h2>
+
+          <form class="space-y-4" id="contact-form">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                class="input-field"
+                placeholder="Your name"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="input-field"
+                placeholder="your@email.com"
+              />
+            </div>
+
+            <div>
+              <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                class="input-field"
+                placeholder="What is this about?"
+              />
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                required
+                class="input-field"
+                placeholder="Your message..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full">
+              Send Message
+            </button>
+          </form>
+
+          <p id="form-status" class="mt-4 text-center hidden"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const statusEl = document.getElementById('form-status');
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(formData)),
+      });
+
+      if (statusEl) {
+        if (response.ok) {
+          statusEl.textContent = 'Message sent successfully!';
+          statusEl.className = 'mt-4 text-center text-green-600';
+          form.reset();
+        } else {
+          statusEl.textContent = 'Failed to send message. Please try again.';
+          statusEl.className = 'mt-4 text-center text-red-600';
+        }
+        statusEl.classList.remove('hidden');
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent = 'Error sending message.';
+        statusEl.className = 'mt-4 text-center text-red-600';
+        statusEl.classList.remove('hidden');
+      }
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+  });
+</script>

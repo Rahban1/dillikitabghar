@@ -1,0 +1,75 @@
+---
+export const prerender = false;
+---
+
+<Layout title="Order Confirmed">
+  <section class="py-16">
+    <div class="max-w-2xl mx-auto px-4 text-center">
+      <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <h1 class="text-3xl font-serif font-bold text-gray-900 mb-4">Order Confirmed!</h1>
+
+      <p class="text-gray-600 mb-8">
+        Thank you for your order. We have received your payment and will process your order shortly.
+      </p>
+
+      <p class="text-sm text-gray-500 mb-8">
+        Order ID: <span id="order-id" class="font-mono font-medium"></span>
+      </p>
+
+      <div class="bg-gray-50 rounded-xl p-6 mb-8">
+        <h2 class="font-medium text-gray-900 mb-4">What's Next?</h2>
+        <div class="space-y-3 text-left">
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <span class="text-primary-700 font-medium">1</span>
+            </div>
+            <div>
+              <h3 class="font-medium">Confirmation Email</h3>
+              <p class="text-sm text-gray-600">You will receive an email confirmation shortly</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <span class="text-primary-700 font-medium">2</span>
+            </div>
+            <div>
+              <h3 class="font-medium">Processing</h3>
+              <p class="text-sm text-gray-600">We will prepare your order for shipping</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <span class="text-primary-700 font-medium">3</span>
+            </div>
+            <div>
+              <h3 class="font-medium">Shipping</h3>
+              <p class="text-sm text-gray-600">Free delivery above ₹500 within 5-7 business days</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/shop" class="btn-primary">Continue Shopping</a>
+        <a href="/account" class="btn-secondary">View My Orders</a>
+      </div>
+
+      <p class="mt-8 text-sm text-gray-500">
+        Questions? Contact us at <a href="mailto:dillikitabghar@gmail.com" class="text-primary-600 hover:text-primary-700">dillikitabghar@gmail.com</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('orderId');
+    if (orderId) {
+      document.getElementById('order-id')!.textContent = orderId;
+    }
+  </script>
+</Layout>

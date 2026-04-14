@@ -1,0 +1,26 @@
+name = "dillikitabghar-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[site]
+bucket = "../astro/dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "DILLI-KITAB-GHAR"
+database_id = "YOUR-DATABASE-ID-HERE"
+
+[[kv_namespaces]]
+binding = "CART"
+id = "YOUR-KV-ID-HERE"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "dillikitabghar-images"
+
+[vars]
+RAZORPAY_KEY_ID = "YOUR-RAZORPAY-KEY-ID"
+
+# JWT Secret should be set as a secret, not a var
+# Use: wrangler secret put JWT_SECRET

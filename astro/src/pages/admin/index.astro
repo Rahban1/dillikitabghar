@@ -1,0 +1,258 @@
+---
+export const prerender = false;
+---
+
+<Layout title="Admin Dashboard">
+  <div class="min-h-screen bg-gray-100">
+    <header class="bg-white shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+        <a href="/" class="text-primary-600 hover:text-primary-700">← Back to Store</a>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="text-sm text-gray-500 mb-1">Total Products</h3>
+          <p id="stat-products" class="text-3xl font-bold">—</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="text-sm text-gray-500 mb-1">Pending Orders</h3>
+          <p id="stat-pending" class="text-3xl font-bold">—</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="text-sm text-gray-500 mb-1">Total Revenue</h3>
+          <p id="stat-revenue" class="text-3xl font-bold">—</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section class="bg-white rounded-xl shadow-sm p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Recent Orders</h2>
+          </div>
+          <div id="orders-list" class="space-y-4">
+            <p class="text-gray-500">Loading...</p>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-sm p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Products</h2>
+            <button id="add-product-btn" class="btn-primary text-sm">+ Add Product</button>
+          </div>
+          <div id="products-list" class="space-y-4">
+            <p class="text-gray-500">Loading...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black/50 z-50 hidden">
+      <div class="absolute right-0 top-0 h-full w-full max-w-lg bg-white shadow-xl p-6 overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-xl font-bold">Add Product</h2>
+          <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+        </div>
+        <form id="product-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+            <input type="text" name="title" required class="input-field" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Author</label>
+              <input type="text" name="author" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Editor</label>
+              <input type="text" name="editor" class="input-field" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Price (₹) *</label>
+              <input type="number" name="price" required min="0" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Stock *</label>
+              <input type="number" name="stock" required min="0" class="input-field" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+            <select name="category" class="input-field">
+              <option value="Urdu Literature">Urdu Literature</option>
+              <option value="Persian">Persian</option>
+              <option value="English">English</option>
+              <option value="Philosophy">Philosophy</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
+            <input type="url" name="imageUrl" class="input-field" placeholder="https://..." />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <textarea name="description" rows={3} class="input-field"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full">Save Product</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = '/api';
+
+    async function checkAuth() {
+      try {
+        const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
+        if (!res.ok) throw new Error('Not authenticated');
+        const data = await res.json();
+        if (data.user.role !== 'admin') throw new Error('Not an admin');
+        return data.user;
+      } catch {
+        window.location.href = '/';
+      }
+    }
+
+    async function loadDashboard() {
+      await checkAuth();
+
+      try {
+        const [ordersRes, productsRes] = await Promise.all([
+          fetch(`${API}/admin/orders?limit=5`, { credentials: 'include' }),
+          fetch(`${API}/admin/products`, { credentials: 'include' }),
+        ]);
+
+        const ordersData = await ordersRes.json();
+        const productsData = await productsRes.json();
+
+        renderStats(ordersData.orders || [], productsData.products || []);
+        renderOrders(ordersData.orders || []);
+        renderProducts(productsData.products || []);
+      } catch (err) {
+        console.error('Failed to load dashboard:', err);
+      }
+    }
+
+    function renderStats(orders: any[], products: any[]) {
+      const pending = orders.filter(o => o.status === 'paid' || o.status === 'pending').length;
+      const revenue = orders.reduce((sum: number, o: any) => sum + (o.status === 'paid' || o.status === 'delivered' ? o.total : 0), 0);
+
+      document.getElementById('stat-products')!.textContent = String(products.length);
+      document.getElementById('stat-pending')!.textContent = String(pending);
+      document.getElementById('stat-revenue')!.textContent = `₹${revenue.toLocaleString('en-IN')}`;
+    }
+
+    function renderOrders(orders: any[]) {
+      const container = document.getElementById('orders-list')!;
+
+      if (!orders.length) {
+        container.innerHTML = '<p class="text-gray-500">No orders yet</p>';
+        return;
+      }
+
+      container.innerHTML = orders.map(order => `
+        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+          <div>
+            <p class="font-medium">#${order.id.slice(0, 8)}</p>
+            <p class="text-sm text-gray-500">${order.shippingCity || 'Unknown'}</p>
+          </div>
+          <div class="text-right">
+            <p class="font-bold">₹${order.total.toLocaleString('en-IN')}</p>
+            <select
+              class="text-sm border rounded px-2 py-1 mt-1"
+              onchange="updateOrderStatus('${order.id}', this.value)"
+            >
+              ${['pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled']
+                .map(s => `<option value="${s}" ${s === order.status ? 'selected' : ''}>${s}</option>`)
+                .join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProducts(products: any[]) {
+      const container = document.getElementById('products-list')!;
+
+      if (!products.length) {
+        container.innerHTML = '<p class="text-gray-500">No products yet</p>';
+        return;
+      }
+
+      container.innerHTML = products.slice(0, 5).map(product => `
+        <div class="flex gap-4 p-4 bg-gray-50 rounded-lg">
+          <img src="${product.imageUrl || '/placeholder.jpg'}" alt="${product.title}" class="w-16 h-20 object-cover rounded" />
+          <div class="flex-1">
+            <p class="font-medium line-clamp-1">${product.title}</p>
+            <p class="text-sm text-gray-500">Stock: ${product.stock}</p>
+            <p class="font-bold">₹${product.price.toLocaleString('en-IN')}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateOrderStatus = async function(orderId: string, status: string) {
+      try {
+        await fetch(`${API}/admin/orders/${orderId}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ status }),
+        });
+      } catch (err) {
+        alert('Failed to update status');
+      }
+    };
+
+    // Modal handling
+    const modal = document.getElementById('product-modal')!;
+    document.getElementById('add-product-btn')!.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+    });
+    document.getElementById('close-modal')!.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    document.getElementById('product-form')!.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const formData = new FormData(form);
+
+      const product = {
+        title: formData.get('title'),
+        author: formData.get('author') || null,
+        editor: formData.get('editor') || null,
+        price: Number(formData.get('price')),
+        stock: Number(formData.get('stock')),
+        category: formData.get('category'),
+        imageUrl: formData.get('imageUrl') || null,
+        description: formData.get('description') || null,
+      };
+
+      try {
+        await fetch(`${API}/admin/products`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(product),
+        });
+        modal.classList.add('hidden');
+        form.reset();
+        loadDashboard();
+      } catch (err) {
+        alert('Failed to add product');
+      }
+    });
+
+    loadDashboard();
+  </script>
+</Layout>

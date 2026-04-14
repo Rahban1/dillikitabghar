@@ -1,0 +1,109 @@
+---
+export const prerender = false;
+
+interface Book {
+  id: string;
+  title: string;
+  author: string | null;
+  editor: string | null;
+  price: number;
+  imageUrl: string | null;
+  category: string | null;
+  stock: number;
+}
+
+const url = 'https://api.dillikitabghar.com';
+
+// In production, this would use Astro SSR to fetch from the Workers API
+// For now, we'll use static data that matches the backend schema
+const books: Book[] = [
+  { id: '1', title: 'Mushtaq Ahmed Zahidi ke Muntakhab Mazameen', author: null, editor: 'Abdul Aziz', price: 300, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2026/03/f2102e8a-b70a-4e6f-ad43-68cbd2d21b0d.jpeg', category: 'Urdu Literature', stock: 50 },
+  { id: '2', title: 'Khwaja Fazl Ahmed Shaida Dehlavi ke mazameen', author: null, editor: 'Abdul Aziz', price: 250, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2025/10/image_123650291.jpg', category: 'Urdu Literature', stock: 30 },
+  { id: '3', title: 'Dunya Aurat Ki Nazar Mein', author: 'Daniel Majchrowicz', editor: null, price: 600, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2025/09/Duniya-aurat-ki-nazar-main-300x450.jpg', category: 'Philosophy', stock: 20 },
+  { id: '4', title: 'Baqiyat Ghulam Abbas', author: null, editor: 'Abdur Rasheed', price: 1200, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2024/08/774de9d0-2bce-433c-8ae7-8bcbe600bb41-300x198.jpeg', category: 'Urdu Literature', stock: 15 },
+  { id: '5', title: 'Naqlen aur Hikayaten', author: null, editor: 'Abdur Rasheed', price: 299, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2024/04/WhatsApp-Image-2024-04-09-at-5.38.00-AM-300x375.jpeg', category: 'Urdu Literature', stock: 25 },
+  { id: '6', title: 'Baqyat-e-Firaq', author: null, editor: 'Abdul Aziz', price: 1400, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2024/04/WhatsApp-Image-2024-04-09-at-5.38.02-AM-300x457.jpeg', category: 'Urdu Literature', stock: 10 },
+  { id: '7', title: 'Tarikh e Sultan Qutb Shah (Persian)', author: null, editor: 'Zarina Parveen', price: 350, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2023/10/qutbshahi-300x434.jpg', category: 'Persian', stock: 40 },
+  { id: '8', title: 'Maasir e Nizami (Persian)', author: null, editor: 'Zarina Parveen', price: 350, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2023/10/Maasir-Nizami-300x453.jpg', category: 'Persian', stock: 35 },
+  { id: '9', title: 'Siayar ul Arifin (Persian)', author: null, editor: 'Nikhat Fatema', price: 500, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2023/10/siyar-cove-300x530.jpg', category: 'Persian', stock: 20 },
+  { id: '10', title: 'Rag Darshan', author: null, editor: 'Chander Shekhar', price: 600, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2023/10/Rag-Darshan-300x510.jpg', category: 'Urdu Literature', stock: 18 },
+  { id: '11', title: 'Karnama e Shauq', author: null, editor: 'Shehpar Rasool', price: 150, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2023/10/karnamacover-1-300x468.jpg', category: 'Urdu Literature', stock: 45 },
+  { id: '12', title: 'Waqai Asad Beg Qazvini', author: null, editor: 'Chander Shekhar', price: 500, imageUrl: 'http://dillikitabghar.com/wp-content/uploads/2023/10/waqai-asad.jpg', category: 'Urdu Literature', stock: 22 },
+];
+
+const categories = ['All', ...new Set(books.map(b => b.category).filter(Boolean))] as string[];
+---
+
+<Layout title="Shop">
+  <section class="bg-primary-800 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-4xl font-serif font-bold">Our Books</h1>
+      <p class="mt-2 text-primary-200">Explore our collection of Urdu, Persian & English literature</p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row gap-8">
+        <aside class="w-full md:w-64">
+          <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+            <h3 class="font-semibold text-lg mb-4">Categories</h3>
+            <div class="space-y-2">
+              {categories.map(category => (
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="category"
+                    value={category}
+                    checked={category === 'All'}
+                    class="text-primary-600 focus:ring-primary-500"
+                    hx-get="/api/filter-products"
+                    hx-target="#product-grid"
+                  />
+                  <span class="text-gray-700">{category}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        <div class="flex-1">
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {books.map(book => (
+              <a href={`/product/${book.id}`} class="book-card group">
+                <div class="aspect-[3/4] overflow-hidden bg-gray-100">
+                  <img
+                    src={book.imageUrl || '/placeholder.jpg'}
+                    alt={book.title}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-4">
+                  <p class="text-xs text-primary-600 mb-1">{book.category}</p>
+                  <h3 class="font-medium text-gray-900 line-clamp-2 mb-1">
+                    {book.title}
+                  </h3>
+                  {book.editor && (
+                    <p class="text-sm text-gray-500 mb-2">
+                      Ed. {book.editor}
+                    </p>
+                  )}
+                  <p class="text-lg font-bold text-gray-900">
+                    ₹{book.price.toLocaleString('en-IN')}
+                  </p>
+                  {book.stock < 10 && book.stock > 0 && (
+                    <p class="text-xs text-orange-600 mt-1">Only {book.stock} left</p>
+                  )}
+                  {book.stock === 0 && (
+                    <p class="text-xs text-red-600 mt-1">Out of stock</p>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
